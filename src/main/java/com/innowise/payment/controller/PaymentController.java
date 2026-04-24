@@ -11,10 +11,26 @@ import java.time.Instant;
 
 public interface PaymentController {
 
-    //todo ready
+    /**
+     * Creates a new payment.
+     *
+     * @param paymentDto DTO containing payment details (required fields: orderId, userId, paymentAmount)
+     * @return {@link ResponseEntity} with created {@link PaymentDto} and HTTP status 201 (Created)
+     */
     ResponseEntity<PaymentDto> createPayment(PaymentDto paymentDto);
 
-    //todo ready
+    /**
+     * Retrieves a filtered, paginated list of payments.
+     * Filtering can be applied by one or more optional parameters:
+     * user ID, order ID, or payment status.
+     * If all parameters are omitted, all payments are returned.
+     *
+     * @param userId   (optional) user ID to filter by
+     * @param orderId  (optional) order ID to filter by
+     * @param status   (optional) payment {@link Status} to filter by
+     * @param pageable pagination and sorting parameters
+     * @return {@link ResponseEntity} with a {@link Page} of {@link PaymentDto} objects
+     */
     ResponseEntity<Page<PaymentDto>> getPaymentByUserIdOrOrderIdOrStatus(
             String userId,
             String orderId,
@@ -22,14 +38,29 @@ public interface PaymentController {
             Pageable pageable
     );
 
-    //todo ready
+    /**
+     * Calculates the total payment amount for a specific user within a given date range.
+     * If no dates are provided, the total for all time is returned.
+     *
+     * @param userId    user ID (required)
+     * @param startDate (optional) start of the date range
+     * @param endDate   (optional) end of the date range
+     * @return {@link ResponseEntity} with the total amount as {@link BigDecimal}
+     */
     ResponseEntity<BigDecimal> totalSumCurrentUserWithDateRange(
             String userId,
             Instant startDate,
             Instant endDate
     );
 
-    //todo ready
+    /**
+     * Calculates the total payment amount for all users within a given date range.
+     * If no dates are provided, the total for all time is returned.
+     *
+     * @param startDate (optional) start of the date range
+     * @param endDate   (optional) end of the date range
+     * @return {@link ResponseEntity} with the total amount as {@link BigDecimal}
+     */
     ResponseEntity<BigDecimal> totalSumWithDateRangeFromAllUsers(
             Instant startDate,
             Instant endDate
