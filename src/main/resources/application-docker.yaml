@@ -1,0 +1,17 @@
+spring:
+  data:
+    mongodb:
+      uri: mongodb://mongodb:27017/payment_db
+      uuid-representation: java_legacy
+      auto-index-creation: true
+
+  liquibase:
+    change-log: classpath:/db/changelog/db.changelog-master.xml
+    enabled: true
+
+  kafka:
+    bootstrap-servers: kafka:9092
+
+kafka:
+  topics:
+    payments-status: update-status

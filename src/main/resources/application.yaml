@@ -1,0 +1,21 @@
+kafka:
+  topics:
+    payments-status: update-status
+
+spring:
+  config:
+    import: optional:file:.env[.properties]
+
+  data:
+    mongodb:
+      uri: mongodb://${DB_HOST:localhost}:${DB_PORT:27017}/${DB_NAME:payment_db}
+      uuid-representation: java_legacy
+      auto-index-creation: true
+
+  liquibase:
+    change-log: classpath:/db/changelog/db.changelog-master.xml
+    enabled: true
+    drop-first: false
+
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
