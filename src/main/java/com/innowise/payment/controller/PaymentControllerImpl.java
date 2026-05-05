@@ -10,6 +10,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
@@ -24,6 +25,7 @@ public class PaymentControllerImpl implements PaymentController {
 
     @PostMapping()
     @Override
+    @PreAuthorize("hasAnyRole('USER', 'ADMIN')")
     public ResponseEntity<PaymentDto> createPayment(@Valid @RequestBody PaymentDto paymentDto) {
         PaymentDto payment = paymentService.createPayment(paymentDto);
         return ResponseEntity
@@ -32,6 +34,7 @@ public class PaymentControllerImpl implements PaymentController {
 
     @GetMapping()
     @Override
+    @PreAuthorize("hasAnyRole('USER', 'ADMIN')")
     public ResponseEntity<Page<PaymentDto>> getPaymentByUserIdOrOrderIdOrStatus(
            @RequestParam(required = false) String userId,
            @RequestParam(required = false) String orderId,
@@ -46,6 +49,7 @@ public class PaymentControllerImpl implements PaymentController {
 
     @GetMapping("/sums/profile")
     @Override
+    @PreAuthorize("hasAnyRole('USER', 'ADMIN')")
     public ResponseEntity<BigDecimal> totalSumCurrentUserWithDateRange(
             @RequestParam String userId,
             @RequestParam(required = false) Instant startDate,
@@ -59,6 +63,7 @@ public class PaymentControllerImpl implements PaymentController {
 
     @GetMapping("/sums/all")
     @Override
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<BigDecimal> totalSumWithDateRangeFromAllUsers(
             @RequestParam(required = false) Instant startDate,
             @RequestParam(required = false) Instant endDate
