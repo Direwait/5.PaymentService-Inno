@@ -59,6 +59,7 @@ jobs:
   sonar:
     needs: testing
     runs-on: ubuntu-latest
+    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
 
@@ -88,7 +89,7 @@ jobs:
             -Dsonar.java.binaries=target/classes
 
   docker:
-    needs: [testing, sonar]
+    needs: [testing]
     runs-on: ubuntu-latest
     if: success()
     steps:

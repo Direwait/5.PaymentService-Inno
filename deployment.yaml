@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payment-service-inno
+  labels:
+    app: payment-service-inno
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: payment-service-inno
+  template:
+    metadata:
+      labels:
+        app: payment-service-inno
+    spec:
+      containers:
+        - name: payment-service
+          image: direwait/paymentservice-inno:latest
+          ports:
+            - containerPort: 8080
+          env:
+            - name: DB_HOST
+              value: "mongodb"
+
+            - name: DB_PORT
+              value: "27017"
+
+            - name: DB_NAME
+              value: "payment_db"
+
+            - name: KAFKA_BOOTSTRAP_SERVERS
+              value: "kafka:9092"
+
+          livenessProbe:
+            httpGet:
+              path: /actuator/health
+              port: 8080
+            initialDelaySeconds: 50
+            periodSeconds: 10
+
+          readinessProbe:
+            httpGet:
+              path: /actuator/health/readiness
+              port: 8080
+            initialDelaySeconds: 60
+            periodSeconds: 10
